@@ -508,7 +508,7 @@
                 </div>
             </div>
 
-            <div class="version-text">Version 10.23 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.24 ✨ 立體圓潤版</div>
         </div>
     </div>
 
@@ -542,7 +542,7 @@
                 </ol>
             </div>
 
-            <div class="version-text">Version 10.23 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.24 ✨ 立體圓潤版</div>
         </div>
     </div>
 
@@ -712,6 +712,7 @@
                 showToast('🗑️ 記錄已刪除');
                 clearInputs();
                 renderTable();
+                if (cloudConfig.code) { cloudConfig.noMerge = true; saveCloudConfig(); }
                 if (cloudConfig.code) setTimeout(() => syncToCloud(), 300);
             }
         }
@@ -1002,11 +1003,23 @@
             document.getElementById('cloud-dot').className = 'gist-status-dot syncing';
             document.getElementById('cloud-status-text').textContent = '☁️ 正在同步至雲端...';
             try {
+                // 🛡️ 上傳前先合併雲端資料：只補回手機上缺少的記錄，避免用「缺資料的本機」蓋掉雲端
+                // （剛刪除記錄時跳過合併，否則被刪的記錄會被雲端補回來）
+                if (!cloudConfig.noMerge) {
+                    const rg = await cloudFetch('GET');
+                    if (rg.ok) {
+                        const cj = await rg.json();
+                        mergeImported(cj.data || {}, false);
+                    } else if (rg.status !== 404) {
+                        throw new Error('pre-merge failed'); // 讀不到雲端就不要上傳，保持「未備份」稍後重試
+                    }
+                }
                 const res = await cloudFetch('PUT', { data: appData, todos: todos });
                 if (res.ok) {
                     const r = await res.json();
                     cloudConfig.last = r.updatedAt || new Date().toISOString();
                     cloudConfig.dirty = false;
+                    cloudConfig.noMerge = false;
                     saveCloudConfig();
                     showToast('☁️ 雲端數據已安全更新！');
                 } else if (manual) {
