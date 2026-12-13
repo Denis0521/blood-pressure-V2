@@ -301,10 +301,24 @@
         }
 
         .print-only { display: none; }
+        /* 一屏版面：查詢與列印各一列，平均值只在列印時出現 */
+        .compact-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+        .compact-row input[type="date"] { flex: 1; min-width: 0; }
+        .compact-row button { flex: none; height: 38px; padding: 0 14px; }
+        .compact-row select {
+            flex: 1; min-width: 0; height: 38px; padding: 0 12px; border-radius: 19px;
+            font-size: 14px; font-weight: 800; color: var(--text-dark);
+            background: var(--input-bg); border: 1px solid rgba(15,40,70,0.10);
+            box-shadow: var(--input-shadow); outline: none; box-sizing: border-box;
+        }
+        .row-label { flex: none; font-size: 13px; font-weight: 900; color: var(--text-gray); }
+        #edit-actions { display: none; }
+        #stats-summary { display: none; }
         @media print {
             @page { size: A4 portrait; margin: 12mm 16mm; }
             .no-print, .col-action { display: none !important; }
             .print-only { display: block !important; text-align: center !important; font-size: 18px; font-weight: bold; margin-bottom: 10px; color: black; }
+            #stats-summary { display: block !important; text-align: center; font-size: 13px; font-weight: bold; color: black; margin-bottom: 10px; line-height: 1.6; }
             body { background: white !important; color: black !important; margin: 0; padding: 0; }
             body::before { display: none !important; }
             .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: white !important; }
@@ -393,31 +407,43 @@
             <input type="number" id="dia" placeholder="舒張壓" inputmode="numeric" aria-label="舒張壓" min="20" max="200">
             <input type="number" id="hr" placeholder="心率" inputmode="numeric" aria-label="心率" min="20" max="250">
         </div>
-        <div class="btn-group scan-row">
-            <button class="btn-outline" onclick="openScan()" style="flex: 1 1 100%;">📷 拍照辨識血壓／心率</button>
+        <div class="btn-group" style="margin-bottom: 0;">
+            <button class="btn-outline" onclick="openScan()" style="flex: 1 1 0;">📷 拍照辨識</button>
+            <button class="btn-primary" onclick="saveRecord()" style="flex: 1.2 1 0;">💾 儲存本時段</button>
         </div>
-        <div class="btn-group">
-            <button class="btn-primary" onclick="saveRecord()" style="flex: 1 1 0;">💾 儲存本時段</button>
-            <button class="btn-outline" onclick="clearInputs()" style="flex: 1 1 0;">❌ 取消</button>
-            <button class="btn-danger" id="btn-delete" onclick="deleteCurrentRecord()" style="display: none;">🗑️ 刪除</button>
+        <div class="btn-group" id="edit-actions" style="margin-top: 10px; margin-bottom: 0;">
+            <button class="btn-outline" onclick="clearInputs()" style="flex: 1 1 0;">❌ 取消修改</button>
+            <button class="btn-danger" id="btn-delete" onclick="deleteCurrentRecord()" style="flex: 1 1 0;">🗑️ 刪除此記錄</button>
         </div>
     </div>
 
     <div class="card" id="print-area">
-        <div class="card-title no-print">📊 記錄查詢與輸出</div>
+        <div class="card-title no-print">📊 記錄查詢</div>
         <div class="print-only" id="print-title">血壓記錄表</div>
-        <div class="hint-text no-print">💡 提示：點擊右側「✏️」可修改或補填早晚記錄。</div>
-        <div class="input-group no-print" style="justify-content: center; max-width: 100%; margin: 0 0 16px 0;">
-            <input type="date" id="start-date" style="flex: 1;" aria-label="查詢開始日期">
-            <span style="color: var(--text-gray); font-weight: bold; flex: none; font-size: 14px;">至</span>
-            <input type="date" id="end-date" style="flex: 1;" aria-label="查詢結束日期">
+        <div class="compact-row no-print">
+            <span class="row-label">查詢</span>
+            <input type="date" id="start-date" aria-label="查詢開始日期" onchange="renderTable()">
+            <span class="row-label">至</span>
+            <input type="date" id="end-date" aria-label="查詢結束日期" onchange="renderTable()">
+            <button class="btn-outline" onclick="renderTable()" aria-label="查詢">🔍</button>
         </div>
-        <div class="btn-group no-print">
-            <button class="btn-outline" onclick="renderTable()">🔍 查詢</button>
+        <div class="compact-row no-print">
+            <span class="row-label">列印</span>
+            <select id="print-range" aria-label="PDF 列印範圍" onchange="onPrintRangeChange()">
+                <option value="30" selected>最近 30 天</option>
+                <option value="60">最近 60 天</option>
+                <option value="custom">自訂日期</option>
+            </select>
             <button class="btn-primary" onclick="printNative()">🖨️ PDF</button>
-            <button class="btn-outline" onclick="exportCSV()">⬇️ CSV</button>
+            <button class="btn-outline" onclick="exportCSV()" title="依查詢日期匯出 CSV">⬇️ CSV</button>
         </div>
-        <div id="stats-summary" style="font-size: 14px; line-height: 1.7; font-weight: 700; color: var(--text-dark); background: rgba(var(--theme-rgb), 0.08); border-radius: 14px; padding: 10px 14px; margin-bottom: 12px;"></div>
+        <div class="compact-row no-print" id="print-custom-row" style="display: none;">
+            <span class="row-label">自訂</span>
+            <input type="date" id="print-start-date" aria-label="列印開始日期">
+            <span class="row-label">至</span>
+            <input type="date" id="print-end-date" aria-label="列印結束日期">
+        </div>
+        <div id="stats-summary"></div>
         <div class="table-responsive">
             <table id="bp-table">
                 <thead>
@@ -510,7 +536,7 @@
                 </div>
             </div>
 
-            <div class="version-text">Version 10.25 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.26 ✨ 立體圓潤版</div>
         </div>
     </div>
 
@@ -527,7 +553,7 @@
                     <li>系統會<b>自動保留近 180 天</b>記錄，過期會自動清除</li>
                     <li>點擊列表右側的「✏️」即可隨時補填或修改</li>
                     <li>開啟雲端備份後，每次儲存都會自動備份（雲端資料 300 天未更新會自動刪除）</li>
-                    <li>一鍵產出乾淨的 PDF，方便回診給醫師看</li>
+                    <li>列印 PDF 可選最近 30 天、最近 60 天或自訂日期（與查詢日期分開），平均值只會出現在 PDF 裡，方便回診給醫師看</li>
                 </ul>
             </div>
 
@@ -544,7 +570,7 @@
                 </ol>
             </div>
 
-            <div class="version-text">Version 10.25 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.26 ✨ 立體圓潤版</div>
         </div>
     </div>
 
@@ -729,7 +755,7 @@
             document.getElementById('hr').value = '';
             editDate = null; editPeriod = null;
             document.getElementById('input-card-title').innerText = '📝 新增 / 修改記錄';
-            document.getElementById('btn-delete').style.display = 'none';
+            document.getElementById('edit-actions').style.display = 'none';
         }
 
         function saveRecord() {
@@ -876,27 +902,28 @@
             document.getElementById('dia').value = record.dia || '';
             document.getElementById('hr').value = record.hr || '';
             document.getElementById('input-card-title').innerText = `✏️ 修改：${date} (${period === 'morning' ? '早' : '晚'})`;
-            document.getElementById('btn-delete').style.display = 'flex';
+            document.getElementById('edit-actions').style.display = 'flex';
             showToast(`已鎖定：${date} (${period === 'morning' ? '早' : '晚'})`, 'warning');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function renderTable() {
+            renderTableRange(document.getElementById('start-date').value, document.getElementById('end-date').value, true);
+        }
+        function renderTableRange(startDateStr, endDateStr, isQuery) {
             const tbody = document.getElementById('record-table-body');
-            const startDateStr = document.getElementById('start-date').value;
-            const endDateStr = document.getElementById('end-date').value;
-            if (!startDateStr || !endDateStr) return;
+            if (!startDateStr || !endDateStr) return false;
 
             const fragment = document.createDocumentFragment();
             let currentDate = new Date(startDateStr + 'T00:00:00');
             const endDate = new Date(endDateStr + 'T00:00:00');
             if (isNaN(currentDate.getTime()) || isNaN(endDate.getTime()) || currentDate > endDate) {
-                showToast('⚠️ 請確認查詢日期範圍', 'error'); return;
+                showToast('⚠️ 請確認日期範圍', 'error'); return false;
             }
             if ((endDate - currentDate) / 86400000 > 365) {
-                showToast('⚠️ 查詢範圍最多 366 天，已自動縮短', 'warning');
+                showToast('⚠️ 範圍最多 366 天，已自動縮短', 'warning');
                 currentDate = new Date(endDate); currentDate.setDate(currentDate.getDate() - 365);
-                document.getElementById('start-date').value = formatDate(currentDate);
+                if (isQuery) document.getElementById('start-date').value = formatDate(currentDate);
             }
 
             while (currentDate <= endDate) {
@@ -915,35 +942,49 @@
             }
             tbody.innerHTML = '';
             tbody.appendChild(fragment);
-            renderStats();
+            return true;
         }
 
-        // 近 7 / 30 天平均（分早晚）：居家血壓以平均值最具參考價值
-        function periodAverage(days, period) {
-            const today = new Date(); today.setHours(0, 0, 0, 0);
+        // 指定期間平均（分早晚）：只在列印 PDF 時顯示，不佔手機版面
+        function rangeAverage(startDateStr, endDateStr, period) {
             const sums = { sys: 0, dia: 0, hr: 0 }, counts = { sys: 0, dia: 0, hr: 0 };
-            for (let i = 0; i < days; i++) {
-                const d = new Date(today); d.setDate(d.getDate() - i);
-                const rec = (appData[formatDate(d)] || {})[period] || {};
+            let cur = new Date(startDateStr + 'T00:00:00');
+            const end = new Date(endDateStr + 'T00:00:00');
+            while (cur <= end) {
+                const rec = (appData[formatDate(cur)] || {})[period] || {};
                 for (const k of ['sys', 'dia', 'hr']) {
                     const n = Number(rec[k]);
                     if (rec[k] !== '' && rec[k] != null && Number.isFinite(n)) { sums[k] += n; counts[k]++; }
                 }
+                cur.setDate(cur.getDate() + 1);
             }
             const avg = k => counts[k] ? Math.round(sums[k] / counts[k]) : '-';
             return { text: `${avg('sys')}/${avg('dia')}，心率 ${avg('hr')}`, count: Math.max(counts.sys, counts.dia) };
         }
-        function renderStats() {
+        function renderStats(startDateStr, endDateStr) {
             const el = document.getElementById('stats-summary');
             if (!el) return;
-            const line = days => {
-                const m = periodAverage(days, 'morning'), e = periodAverage(days, 'evening');
-                return `近 ${days} 天平均：☀️ 早上 ${m.text}（${m.count} 筆）・🌙 晚上 ${e.text}（${e.count} 筆）`;
-            };
-            el.textContent = '';
-            const a = document.createElement('div'); a.textContent = '📈 ' + line(7);
-            const b = document.createElement('div'); b.textContent = '📈 ' + line(30);
-            el.appendChild(a); el.appendChild(b);
+            const m = rangeAverage(startDateStr, endDateStr, 'morning');
+            const e = rangeAverage(startDateStr, endDateStr, 'evening');
+            el.textContent = `本期間平均：☀️ 早上 ${m.text}（${m.count} 筆）・🌙 晚上 ${e.text}（${e.count} 筆）`;
+        }
+        function onPrintRangeChange() {
+            const custom = document.getElementById('print-range').value === 'custom';
+            document.getElementById('print-custom-row').style.display = custom ? 'flex' : 'none';
+            if (custom && !document.getElementById('print-start-date').value) {
+                const end = new Date(); const start = new Date(); start.setDate(start.getDate() - 29);
+                document.getElementById('print-start-date').value = formatDate(start);
+                document.getElementById('print-end-date').value = formatDate(end);
+            }
+        }
+        function getPrintRange() {
+            const mode = document.getElementById('print-range').value;
+            if (mode === 'custom') {
+                return { start: document.getElementById('print-start-date').value, end: document.getElementById('print-end-date').value };
+            }
+            const days = parseInt(mode, 10) || 30;
+            const end = new Date(); const start = new Date(); start.setDate(start.getDate() - (days - 1));
+            return { start: formatDate(start), end: formatDate(end) };
         }
 
         function exportCSV() {
@@ -972,10 +1013,15 @@
         }
 
         function printNative() {
-            const startDateStr = document.getElementById('start-date').value;
-            const endDateStr = document.getElementById('end-date').value;
-            if (!startDateStr || !endDateStr) { showToast('⚠️ 請先選擇匯出範圍', 'error'); return; }
-            document.getElementById('print-title').innerText = `🩺 血壓記錄表\n(${startDateStr} 至 ${endDateStr})`;
+            const range = getPrintRange();
+            if (!isValidDateStr(range.start) || !isValidDateStr(range.end) || range.start > range.end) {
+                showToast('⚠️ 請先選擇正確的列印日期', 'error'); return;
+            }
+            if (!renderTableRange(range.start, range.end, false)) return;
+            renderStats(range.start, range.end);
+            document.getElementById('print-title').innerText = `🩺 血壓記錄表\n(${range.start} 至 ${range.end})`;
+            const restore = () => { window.removeEventListener('afterprint', restore); renderTable(); };
+            window.addEventListener('afterprint', restore);
             window.print();
         }
 
