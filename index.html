@@ -309,7 +309,8 @@
             .input-group input { height: 54px; font-size: 18px; border-radius: 27px; }
             #input-card button { height: 50px; font-size: 16px; }
             .compact-row { margin-bottom: 12px; }
-            .compact-row button, .compact-row select { height: 42px; font-size: 15px; }
+            .compact-row button { height: 42px; font-size: 15px; }
+            .compact-row select { height: 42px; font-size: 14px; }
             input[type="date"] { height: 42px !important; font-size: 15px !important; }
             th, td { padding: 8px 2px; }
             table { font-size: 14px; }
@@ -317,12 +318,12 @@
             .edit-btn { height: 34px; }
         }
         /* 一屏版面：查詢與列印各一列，平均值只在列印時出現 */
-        .compact-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
-        .compact-row input[type="date"] { flex: 1; min-width: 0; }
-        .compact-row button { flex: none; height: 38px; padding: 0 14px; }
+        .compact-row { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
+        .compact-row input[type="date"] { flex: 1; min-width: 0; padding: 0 6px !important; font-size: 13px !important; }
+        .compact-row button { flex: none; height: 38px; padding: 0 12px; }
         .compact-row select {
-            flex: 1; min-width: 0; height: 38px; padding: 0 12px; border-radius: 19px;
-            font-size: 14px; font-weight: 800; color: var(--text-dark);
+            flex: 1.35; min-width: 118px; height: 38px; padding: 0 28px 0 12px; border-radius: 19px;
+            font-size: 14px; font-weight: 800; color: var(--text-dark); white-space: nowrap; letter-spacing: 0.5px;
             background: var(--input-bg); border: 1px solid rgba(15,40,70,0.10);
             box-shadow: var(--input-shadow); outline: none; box-sizing: border-box;
         }
@@ -555,7 +556,7 @@
                 </div>
             </div>
 
-            <div class="version-text">Version 10.27 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.28 ✨ 立體圓潤版</div>
         </div>
     </div>
 
@@ -589,7 +590,7 @@
                 </ol>
             </div>
 
-            <div class="version-text">Version 10.27 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.28 ✨ 立體圓潤版</div>
         </div>
     </div>
 
