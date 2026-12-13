@@ -301,6 +301,21 @@
         }
 
         .print-only { display: none; }
+        /* 高螢幕手機：版面縮減後把空間還給輸入區與表格，更好按、更好讀 */
+        @media (min-height: 720px) {
+            .subtitle { margin-bottom: 12px; font-size: 14px; }
+            .card { padding: 18px; margin-bottom: 14px; }
+            .card-title { font-size: 19px; margin-bottom: 12px; }
+            .input-group input { height: 54px; font-size: 18px; border-radius: 27px; }
+            #input-card button { height: 50px; font-size: 16px; }
+            .compact-row { margin-bottom: 12px; }
+            .compact-row button, .compact-row select { height: 42px; font-size: 15px; }
+            input[type="date"] { height: 42px !important; font-size: 15px !important; }
+            th, td { padding: 8px 2px; }
+            table { font-size: 14px; }
+            .col-data { font-size: 15px; }
+            .edit-btn { height: 34px; }
+        }
         /* 一屏版面：查詢與列印各一列，平均值只在列印時出現 */
         .compact-row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
         .compact-row input[type="date"] { flex: 1; min-width: 0; }
@@ -319,7 +334,11 @@
             .no-print, .col-action { display: none !important; }
             .print-only { display: block !important; text-align: center !important; font-size: 18px; font-weight: bold; margin-bottom: 10px; color: black; }
             #stats-summary { display: block !important; text-align: center; font-size: 13px; font-weight: bold; color: black; margin-bottom: 10px; line-height: 1.6; }
+            html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; }
             body { background: white !important; color: black !important; margin: 0; padding: 0; }
+            .toast-container, .modal-overlay { display: none !important; }
+            #print-area { page-break-after: avoid; break-after: avoid; }
+            tr { page-break-inside: avoid; break-inside: avoid; }
             body::before { display: none !important; }
             .card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: white !important; }
             .table-responsive { overflow: visible !important; border: none !important; box-shadow: none !important; }
@@ -536,7 +555,7 @@
                 </div>
             </div>
 
-            <div class="version-text">Version 10.26 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.27 ✨ 立體圓潤版</div>
         </div>
     </div>
 
@@ -570,7 +589,7 @@
                 </ol>
             </div>
 
-            <div class="version-text">Version 10.26 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.27 ✨ 立體圓潤版</div>
         </div>
     </div>
 
