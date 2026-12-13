@@ -310,7 +310,7 @@
             #input-card button { height: 50px; font-size: 16px; }
             .compact-row { margin-bottom: 12px; }
             .compact-row button { height: 42px; font-size: 15px; }
-            .compact-row select { height: 42px; font-size: 14px; }
+            .compact-row select { height: 42px; font-size: 16px; }
             input[type="date"] { height: 42px !important; font-size: 15px !important; }
             th, td { padding: 8px 2px; }
             table { font-size: 14px; }
@@ -322,8 +322,8 @@
         .compact-row input[type="date"] { flex: 1; min-width: 0; padding: 0 6px !important; font-size: 13px !important; }
         .compact-row button { flex: none; height: 38px; padding: 0 12px; }
         .compact-row select {
-            flex: 1.5; min-width: 132px; height: 38px; padding: 0 24px 0 10px; border-radius: 19px;
-            font-size: 14px; font-weight: 800; color: var(--text-dark); white-space: nowrap; letter-spacing: 0.5px;
+            flex: none; width: 124px; height: 38px; padding: 0 22px 0 12px; border-radius: 19px;
+            font-size: 16px; font-weight: 800; color: var(--text-dark); white-space: nowrap; letter-spacing: 0.5px;
             background: var(--input-bg); border: 1px solid rgba(15,40,70,0.10);
             box-shadow: var(--input-shadow); outline: none; box-sizing: border-box;
         }
@@ -454,8 +454,8 @@
                 <option value="60">近 60 天</option>
                 <option value="custom">自訂日期</option>
             </select>
-            <button class="btn-primary" onclick="printNative()">🖨️ PDF</button>
-            <button class="btn-outline" onclick="exportCSV()" title="依查詢日期匯出 CSV">⬇️ CSV</button>
+            <button class="btn-primary" onclick="printNative()" style="flex: 1;">🖨️ PDF</button>
+            <button class="btn-outline" onclick="exportCSV()" title="依查詢日期匯出 CSV" style="flex: 1;">⬇️ CSV</button>
         </div>
         <div class="compact-row no-print" id="print-custom-row" style="display: none;">
             <span class="row-label">自訂</span>
@@ -556,7 +556,7 @@
                 </div>
             </div>
 
-            <div class="version-text">Version 10.29 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.30 ✨ 立體圓潤版</div>
         </div>
     </div>
 
@@ -590,7 +590,7 @@
                 </ol>
             </div>
 
-            <div class="version-text">Version 10.29 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.30 ✨ 立體圓潤版</div>
         </div>
     </div>
 
