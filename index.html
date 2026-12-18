@@ -157,7 +157,18 @@
         #sys, #dia, #hr { background: linear-gradient(180deg, rgba(var(--f), 0.13) 0%, #ffffff 78%); border-color: rgba(var(--f), 0.38); }
         #sys:focus, #dia:focus, #hr:focus { background: #ffffff; border-color: rgb(var(--f)); box-shadow: inset 0 2px 4px rgba(0,0,0,0.05), 0 0 0 4px rgba(var(--f), 0.24); }
 
-        input[type="date"] { height: 38px !important; font-size: 14px !important; padding: 0 10px !important; border-radius: 19px !important; }
+        input[type="date"] {
+            height: 38px !important; font-size: 14px !important; padding: 0 12px !important; border-radius: 19px !important;
+            border: 1px solid rgba(15, 40, 70, 0.12); background: var(--input-bg); color: var(--text-dark);
+            font-family: inherit; font-weight: 700; box-shadow: var(--input-shadow);
+            box-sizing: border-box; outline: none; min-width: 0;
+        }
+        input[type="date"]:focus {
+            background: #ffffff; border-color: var(--primary-color);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05), 0 0 0 4px rgba(var(--theme-rgb), 0.22);
+        }
+        input[type="date"]::-webkit-datetime-edit { padding: 0; }
+        input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0.5; margin-left: 4px; padding: 0; cursor: pointer; }
 
         /* 💎 立體果凍珠按鈕：頂部高光 + 底部暗部 + 彩色投影 */
         .btn-group { display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
@@ -319,7 +330,7 @@
         }
         /* 一屏版面：查詢與列印各一列，平均值只在列印時出現 */
         .compact-row { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }
-        .compact-row input[type="date"] { flex: 1; min-width: 0; padding: 0 6px !important; font-size: 13px !important; }
+        .compact-row input[type="date"] { flex: 1; min-width: 0; padding: 0 9px 0 12px !important; font-size: 13px !important; letter-spacing: -0.3px; }
         .compact-row button { flex: none; height: 38px; padding: 0 12px; }
         .compact-row select {
             flex: none; width: 124px; height: 38px; padding: 0 22px 0 12px; border-radius: 19px;
@@ -438,7 +449,7 @@
     </div>
 
     <div class="card" id="print-area">
-        <div class="card-title no-print">🔍 記錄查詢</div>
+        <div class="card-title no-print"><span style="display:inline-flex;align-items:center;gap:8px;"><svg width="27" height="27" viewBox="0 0 28 28" aria-hidden="true" style="flex:none;filter:drop-shadow(0 2px 3px rgba(20,40,70,0.25));"><rect x="1" y="1" width="26" height="26" rx="8" style="fill:rgba(var(--theme-rgb),0.16);stroke:rgba(var(--theme-rgb),0.45);" stroke-width="1.2"/><rect x="5.5" y="15" width="4.6" height="7.5" rx="2.3" fill="#22c55e"/><rect x="11.7" y="10.5" width="4.6" height="12" rx="2.3" fill="#f43f5e"/><rect x="17.9" y="6" width="4.6" height="16.5" rx="2.3" fill="#3b82f6"/><rect x="3" y="2.6" width="22" height="5.5" rx="2.75" fill="#ffffff" opacity="0.22"/></svg>記錄查詢</span></div>
         <div class="print-only" id="print-title">血壓記錄表</div>
         <div class="compact-row no-print">
             <span class="row-label">查詢</span>
@@ -556,7 +567,7 @@
                 </div>
             </div>
 
-            <div class="version-text">Version 10.32 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.33 ✨ 立體圓潤版</div>
         </div>
     </div>
 
@@ -590,7 +601,7 @@
                 </ol>
             </div>
 
-            <div class="version-text">Version 10.32 ✨ 立體圓潤版</div>
+            <div class="version-text">Version 10.33 ✨ 立體圓潤版</div>
         </div>
     </div>
 
